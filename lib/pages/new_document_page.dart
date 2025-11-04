@@ -49,7 +49,10 @@ class HospitalVisitWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Image.asset(MedrocketImages.newDocument),
+        SizedBox(
+          width: double.infinity,
+          child: Image.asset(MedrocketImages.newDocument, fit: BoxFit.contain),
+        ),
         SizedBox(height: 20),
         Row(
           children: [
