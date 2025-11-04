@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:medrocket_home_task/resources/medrocket_icons.dart';
 
-class TopTitledButton extends StatelessWidget {
-  const TopTitledButton({super.key, required this.icon, required this.title});
+class TopBackButton extends StatelessWidget {
+  const TopBackButton({super.key, required this.title});
 
-  final Icon icon;
   final String title;
 
   @override
@@ -15,7 +15,7 @@ class TopTitledButton extends StatelessWidget {
       ),
       child: Row(
         children: [
-          IconButton(onPressed: (){}, icon: icon),
+          IconButton(onPressed: () {}, icon: MedrocketIcons.backArrow),
           Padding(
             padding: EdgeInsets.only(left: 20),
             child: Text(
