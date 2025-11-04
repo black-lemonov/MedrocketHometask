@@ -30,4 +30,9 @@ class MedrocketIcons {
     color: MedrocketColors.darkGreyIcon,
     size: 30,
   );
+  static const info = Icon(
+    Icons.info_outline,
+    color: MedrocketColors.deepBeige,
+    size: 70,
+  );
 }

@@ -18,7 +18,7 @@ class ActionButton extends StatelessWidget {
               style: TextButton.styleFrom(
                 backgroundColor: MedrocketColors.lightGreyButton,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(12),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),

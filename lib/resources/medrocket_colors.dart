@@ -8,4 +8,6 @@ class MedrocketColors {
   static const blackIcon = Colors.black;
   static const darkGreyIcon = Color(0xFF607A93);
   static const greyText = Color(0xFF59626D);
+  static const beige = Color(0xFFFFF2D9);
+  static const deepBeige = Color(0xFFF9D2AE);
 }

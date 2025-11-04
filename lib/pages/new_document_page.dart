@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:medrocket_home_task/resources/medrocket_colors.dart';
 import 'package:medrocket_home_task/resources/medrocket_icons.dart';
 import 'package:medrocket_home_task/resources/medrocket_images.dart';
+import 'package:medrocket_home_task/resources/medrocket_messages.dart';
 import 'package:medrocket_home_task/widgets/action_button.dart';
 import 'package:medrocket_home_task/widgets/secondary_action_button.dart';
 import 'package:medrocket_home_task/widgets/top_back_button.dart';
@@ -20,9 +21,16 @@ class NewDocumentPage extends StatelessWidget {
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 14),
-                child: HospitalVisitWidget(),
+                child: Column(
+                  children: [
+                    HospitalVisitWidget(),
+                    SizedBox(height: 20),
+                    NotificationWidget(),
+                  ],
+                ),
               ),
             ),
+            SizedBox(height: 10),
             SecondaryActionButton(text: "Добавить в медкарту"),
             SizedBox(height: 8),
             ActionButton(text: "Удалить"),
@@ -58,12 +66,20 @@ class HospitalVisitWidget extends StatelessWidget {
             MedrocketIcons.calendar,
             Padding(
               padding: const EdgeInsets.only(left: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("22 мая (вт), 16:00", style: TextStyle(fontSize: 16)),
-                  Text("Дата получения документа", style: TextStyle(fontSize: 14, color: MedrocketColors.greyText)),
-                ],
+              child: Text.rich(
+                TextSpan(
+                  text: "22 мая (вт), 16:00\n",
+                  style: TextStyle(fontSize: 16),
+                  children: [
+                    TextSpan(
+                      text: "Дата получения документа",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: MedrocketColors.greyText,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -74,12 +90,20 @@ class HospitalVisitWidget extends StatelessWidget {
             MedrocketIcons.hospital,
             Padding(
               padding: const EdgeInsets.only(left: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text("Клиника «Фомина»", style: TextStyle(fontSize: 16)),
-                  Text("Бульвар Перервинский, д. 4", style: TextStyle(fontSize: 14, color: MedrocketColors.greyText)),
-                ],
+              child: Text.rich(
+                TextSpan(
+                  text: "Клиника «Фомина»\n",
+                  style: TextStyle(fontSize: 16),
+                  children: [
+                    TextSpan(
+                      text: "Бульвар Перервинский, д. 4",
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: MedrocketColors.greyText,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],
@@ -93,6 +117,39 @@ class HospitalVisitWidget extends StatelessWidget {
               child: Text("Стоматолог", style: TextStyle(fontSize: 16)),
             ),
           ],
+        ),
+      ],
+    );
+  }
+}
+
+class NotificationWidget extends StatelessWidget {
+  const NotificationWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            color: MedrocketColors.beige,
+          ),
+          width: double.infinity,
+          child: Text(
+            MedrocketMessages.newDocumentNotification,
+            style: TextStyle(fontSize: 14, color: Colors.transparent),
+          ),
+        ),
+        Positioned(bottom: -20, right: -20, child: MedrocketIcons.info),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+          width: double.infinity,
+          child: Text(
+            MedrocketMessages.newDocumentNotification,
+            style: TextStyle(fontSize: 14),
+          ),
         ),
       ],
     );

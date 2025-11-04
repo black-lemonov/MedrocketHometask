@@ -18,7 +18,7 @@ class SecondaryActionButton extends StatelessWidget {
               style: TextButton.styleFrom(
                 backgroundColor: MedrocketColors.blueButton,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadiusGeometry.circular(12)
+                  borderRadius: BorderRadius.circular(12)
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 14)
               ),
