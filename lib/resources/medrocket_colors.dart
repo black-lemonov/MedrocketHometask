@@ -1,8 +1,11 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class MedrocketColors {
   MedrocketColors._();
 
   static const blueButton = Color(0xFF1A5DD0);
   static const lightGreyButton = Color(0xFFECF1FB);
+  static const blackIcon = Colors.black;
+  static const darkGreyIcon = Color(0xFF607A93);
+  static const greyText = Color(0xFF59626D);
 }

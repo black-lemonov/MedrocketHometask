@@ -9,7 +9,7 @@ class TopBackButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 12),
+      padding: EdgeInsets.symmetric(vertical: 12, horizontal: 14),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: Colors.black12, width: 3)),
       ),
