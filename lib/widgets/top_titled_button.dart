@@ -15,7 +15,7 @@ class TopTitledButton extends StatelessWidget {
       ),
       child: Row(
         children: [
-          IconButton(onPressed: null, icon: icon),
+          IconButton(onPressed: (){}, icon: icon),
           Padding(
             padding: EdgeInsets.only(left: 20),
             child: Text(

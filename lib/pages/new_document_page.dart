@@ -20,7 +20,7 @@ class NewDocumentPage extends StatelessWidget {
             SecondaryActionButton(text: "Добавить в медкарту"),
             SizedBox(height: 8),
             ActionButton(text: "Удалить"),
-            SizedBox(height: 12,)
+            SizedBox(height: 12),
           ],
         ),
       ),
@@ -35,21 +35,31 @@ class ActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.symmetric(horizontal: 12),
-      padding: EdgeInsets.symmetric(vertical: 12),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: MedrocketColors.lightGreyButton,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(
-        text,
-        style: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.bold,
-          color: MedrocketColors.blueButton,
-        ),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 14),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextButton(
+              onPressed: () {},
+              style: TextButton.styleFrom(
+                backgroundColor: MedrocketColors.lightGreyButton,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 14),
+              ),
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: MedrocketColors.blueButton,
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
