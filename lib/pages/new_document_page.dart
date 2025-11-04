@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:medrocket_home_task/widgets/action_button.dart';
+import 'package:medrocket_home_task/resources/medrocket_colors.dart';
+import 'package:medrocket_home_task/widgets/secondary_action_button.dart';
 import 'package:medrocket_home_task/widgets/top_titled_button.dart';
 
 class NewDocumentPage extends StatelessWidget {
@@ -16,9 +17,38 @@ class NewDocumentPage extends StatelessWidget {
               title: "Новый документ",
             ),
             Expanded(child: SizedBox()),
-            ActionButton(text: "Добавить в медкарту"),
-            TextButton(onPressed: null, child: Text("Удалить")),
+            SecondaryActionButton(text: "Добавить в медкарту"),
+            SizedBox(height: 8),
+            ActionButton(text: "Удалить"),
+            SizedBox(height: 12,)
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class ActionButton extends StatelessWidget {
+  const ActionButton({super.key, required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.symmetric(horizontal: 12),
+      padding: EdgeInsets.symmetric(vertical: 12),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: MedrocketColors.lightGreyButton,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: MedrocketColors.blueButton,
         ),
       ),
     );

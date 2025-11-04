@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:medrocket_home_task/resources/medrocket_colors.dart';
 
-class ActionButton extends StatelessWidget {
-  const ActionButton({super.key, required this.text});
+class SecondaryActionButton extends StatelessWidget {
+  const SecondaryActionButton({super.key, required this.text});
 
   final String text;
 
@@ -14,7 +15,7 @@ class ActionButton extends StatelessWidget {
         padding: EdgeInsets.symmetric(vertical: 12),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Colors.blueAccent[400],
+          color: MedrocketColors.blueButton,
           borderRadius: BorderRadius.circular(12),
         ),
         child: Text(
