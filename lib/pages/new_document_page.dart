@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medrocket_home_task/widgets/action_button.dart';
 import 'package:medrocket_home_task/widgets/top_titled_button.dart';
 
 class NewDocumentPage extends StatelessWidget {
@@ -15,7 +16,7 @@ class NewDocumentPage extends StatelessWidget {
               title: "Новый документ",
             ),
             Expanded(child: SizedBox()),
-            TextButton(onPressed: null, child: Text("Добавить в медкарту")),
+            ActionButton(text: "Добавить в медкарту"),
             TextButton(onPressed: null, child: Text("Удалить")),
           ],
         ),
