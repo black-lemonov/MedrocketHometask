@@ -9,27 +9,21 @@ class InfoTextWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: MedrocketColors.beige,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+        color: MedrocketColors.beige,
+      ),
+      width: double.infinity,
+      child: Stack(
+        children: [
+          Positioned(bottom: -20, right: -20, child: MedrocketIcons.info),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
+            child: Text(text, style: TextStyle(fontSize: 14)),
           ),
-          width: double.infinity,
-          child: Text(
-            text,
-            style: TextStyle(fontSize: 14, color: Colors.transparent),
-          ),
-        ),
-        Positioned(bottom: -20, right: -20, child: MedrocketIcons.info),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          width: double.infinity,
-          child: Text(text, style: TextStyle(fontSize: 14)),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
