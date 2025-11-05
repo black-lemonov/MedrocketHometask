@@ -19,21 +19,30 @@ class NewDocumentPage extends StatelessWidget {
             TopBackButton(title: "Новый документ"),
             SizedBox(height: 14),
             Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                child: Column(
-                  children: [
-                    HospitalVisitWidget(),
-                    SizedBox(height: 20),
-                    NotificationWidget(),
-                  ],
-                ),
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: _HospitalVisitWidget(),
+                  ),
+                  SizedBox(height: 20),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: NotificationWidget(text: MedrocketMessages.newDocumentNotification),
+                  ),
+                ],
               ),
             ),
             SizedBox(height: 10),
-            SecondaryActionButton(text: "Добавить в медкарту"),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: SecondaryActionButton(text: "Добавить в медкарту"),
+            ),
             SizedBox(height: 8),
-            ActionButton(text: "Удалить"),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: ActionButton(text: "Удалить"),
+            ),
             SizedBox(height: 12),
           ],
         ),
@@ -42,9 +51,7 @@ class NewDocumentPage extends StatelessWidget {
   }
 }
 
-class HospitalVisitWidget extends StatelessWidget {
-  const HospitalVisitWidget({super.key});
-
+class _HospitalVisitWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -127,7 +134,9 @@ class HospitalVisitWidget extends StatelessWidget {
 }
 
 class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({super.key});
+  const NotificationWidget({super.key, required this.text});
+
+  final String text;
 
   @override
   Widget build(BuildContext context) {
@@ -141,7 +150,7 @@ class NotificationWidget extends StatelessWidget {
           ),
           width: double.infinity,
           child: Text(
-            MedrocketMessages.newDocumentNotification,
+            text,
             style: TextStyle(fontSize: 14, color: Colors.transparent),
           ),
         ),
