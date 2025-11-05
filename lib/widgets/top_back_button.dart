@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:medrocket_home_task/resources/medrocket_colors.dart';
 import 'package:medrocket_home_task/resources/medrocket_icons.dart';
 
 class TopBackButton extends StatelessWidget {
@@ -11,7 +12,7 @@ class TopBackButton extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 12, horizontal: 14),
       decoration: BoxDecoration(
-        border: Border(bottom: BorderSide(color: Colors.black12, width: 3)),
+        border: Border(bottom: BorderSide(color: MedrocketColors.blackBorder, width: 3)),
       ),
       child: Row(
         children: [

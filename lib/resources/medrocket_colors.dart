@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class MedrocketColors {
   MedrocketColors._();
 
+  static const blackBorder = Colors.black12;
   static const blueButton = Color(0xFF1A5DD0);
   static const lightGreyButton = Color(0xFFECF1FB);
   static const blackIcon = Colors.black;
