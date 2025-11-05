@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:medrocket_home_task/resources/medrocket_colors.dart';
 import 'package:medrocket_home_task/resources/medrocket_icons.dart';
 import 'package:medrocket_home_task/resources/medrocket_images.dart';
-import 'package:medrocket_home_task/resources/medrocket_messages.dart';
+import 'package:medrocket_home_task/resources/medrocket_info_messages.dart';
 import 'package:medrocket_home_task/widgets/action_button.dart';
+import 'package:medrocket_home_task/widgets/info_text_widget.dart';
 import 'package:medrocket_home_task/widgets/secondary_action_button.dart';
 import 'package:medrocket_home_task/widgets/top_back_button.dart';
 
@@ -28,7 +29,9 @@ class NewDocumentPage extends StatelessWidget {
                   SizedBox(height: 20),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: NotificationWidget(text: MedrocketMessages.newDocumentNotification),
+                    child: InfoTextWidget(
+                      text: MedrocketInfoMessages.documentSentAfterVisit,
+                    ),
                   ),
                 ],
               ),
@@ -127,41 +130,6 @@ class _HospitalVisitWidget extends StatelessWidget {
               child: Text("Стоматолог", style: TextStyle(fontSize: 16)),
             ),
           ],
-        ),
-      ],
-    );
-  }
-}
-
-class NotificationWidget extends StatelessWidget {
-  const NotificationWidget({super.key, required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: MedrocketColors.beige,
-          ),
-          width: double.infinity,
-          child: Text(
-            text,
-            style: TextStyle(fontSize: 14, color: Colors.transparent),
-          ),
-        ),
-        Positioned(bottom: -20, right: -20, child: MedrocketIcons.info),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
-          width: double.infinity,
-          child: Text(
-            MedrocketMessages.newDocumentNotification,
-            style: TextStyle(fontSize: 14),
-          ),
         ),
       ],
     );
